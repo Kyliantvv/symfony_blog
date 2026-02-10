@@ -122,5 +122,5 @@ php bin/phpunit
 
 - **Backend** : Symfony 8.0, PHP 8.4, Doctrine ORM
 - **Base de données** : PostgreSQL 16
-- **Frontend** : Twig, Stimulus, Turbo, Asset Mapper (pas de build step)
+- **Frontend** : Twig
 - **Conteneurisation** : Docker Compose
