@@ -1,0 +1,28 @@
+<nav class="blog-navbar">
+    <div class="container">
+        <a class="navbar-brand" href="{{ path('app_home') }}">
+            <span class="brand-dot"></span>Blog Kylian
+        </a>
+
+        <div class="d-flex align-items-center gap-1">
+            <a class="nav-link" href="{{ path('app_home') }}">Accueil</a>
+            <a class="nav-link" href="{{ path('app_post_index') }}">Articles</a>
+            {% if is_granted('ROLE_USER') %}
+                <a class="nav-link" href="{{ path('app_post_new') }}">Écrire</a>
+            {% endif %}
+            {% if is_granted('ROLE_ADMIN') %}
+                <a class="nav-link" href="{{ path('app_admin_dashboard') }}">Admin</a>
+            {% endif %}
+
+            {% if app.user %}
+                <span class="nav-user ms-2">{{ app.user.username }}</span>
+                <a class="nav-link" href="{{ path('app_logout') }}">Déconnexion</a>
+            {% else %}
+                <div class="navbar-auth-buttons ms-2">
+                    <a class="btn-nav-login" href="{{ path('app_login') }}">Connexion</a>
+                    <a class="btn-nav-register" href="{{ path('app_register') }}">S'inscrire</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</nav>

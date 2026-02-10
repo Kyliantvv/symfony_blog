@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouvel article - Blog Kylian{% endblock %}
+
+{% block body %}
+    <div class="post-form-container">
+        <div class="page-header">
+            <h1>Créer un nouvel article</h1>
+            <p>Partagez vos idées avec la communauté.</p>
+        </div>
+        <div class="form-card">
+            {% include 'post/_form.html.twig' with {'button_label': 'Publier l\'article'} %}
+        </div>
+    </div>
+{% endblock %}

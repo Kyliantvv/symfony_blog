@@ -1,0 +1,40 @@
+<footer class="blog-footer">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4 mb-4 mb-md-0">
+                <div class="footer-brand">Blog Kylian</div>
+                <p class="footer-desc">Un blog moderne sur le développement web, la technologie et la pensée créative. Propulsé par Symfony.</p>
+            </div>
+            <div class="col-md-2 offset-md-2">
+                <div class="footer-title">Navigation</div>
+                <ul class="footer-links">
+                    <li><a href="{{ path('app_home') }}">Accueil</a></li>
+                    <li><a href="{{ path('app_post_index') }}">Articles</a></li>
+                </ul>
+            </div>
+            <div class="col-md-2">
+                <div class="footer-title">Compte</div>
+                <ul class="footer-links">
+                    {% if app.user %}
+                        <li><a href="{{ path('app_post_new') }}">Écrire</a></li>
+                        <li><a href="{{ path('app_logout') }}">Déconnexion</a></li>
+                    {% else %}
+                        <li><a href="{{ path('app_login') }}">Connexion</a></li>
+                        <li><a href="{{ path('app_register') }}">Inscription</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+            <div class="col-md-2">
+                <div class="footer-title">Propulsé par</div>
+                <ul class="footer-links">
+                    <li><a href="#">Symfony {{ constant('Symfony\\Component\\HttpKernel\\Kernel::VERSION') }}</a></li>
+                    <li><a href="#">PHP {{ constant('PHP_VERSION') }}</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; {{ "now"|date("Y") }} Blog Kylian. Tous droits réservés.</span>
+            <span>Fait avec soin</span>
+        </div>
+    </div>
+</footer>

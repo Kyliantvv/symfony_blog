@@ -1,0 +1,56 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gérer les commentaires - Admin{% endblock %}
+
+{% block body %}
+    <div class="admin-page">
+        <div class="page-header">
+            <h1>Gérer les commentaires</h1>
+            <p>Approuvez ou supprimez les commentaires des utilisateurs.</p>
+        </div>
+
+        <div class="admin-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Contenu</th>
+                        <th>Auteur</th>
+                        <th>Article</th>
+                        <th>Statut</th>
+                        <th>Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for comment in comments %}
+                        <tr>
+                            <td>{{ comment.content|slice(0, 80) }}{{ comment.content|length > 80 ? '...' : '' }}</td>
+                            <td style="font-weight: 600;">{{ comment.author.username }}</td>
+                            <td><a href="{{ path('app_post_show', {slug: comment.post.slug}) }}">{{ comment.post.title|slice(0, 30) }}...</a></td>
+                            <td>
+                                <span class="badge-status {{ comment.approved ? 'badge-approved' : 'badge-pending' }}">
+                                    {{ comment.approved ? 'Approuvé' : 'En attente' }}
+                                </span>
+                            </td>
+                            <td>{{ comment.createdAt|date('d/m/Y') }}</td>
+                            <td>
+                                <div class="d-flex gap-1">
+                                    {% if not comment.approved %}
+                                        <form action="{{ path('app_admin_comment_approve', {id: comment.id}) }}" method="post">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('approve-comment-' ~ comment.id) }}">
+                                            <button type="submit" class="btn btn-sm btn-outline-success">Approuver</button>
+                                        </form>
+                                    {% endif %}
+                                    <form action="{{ path('app_admin_comment_delete', {id: comment.id}) }}" method="post" onsubmit="return confirm('Êtes-vous sûr ?');">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('delete-comment-' ~ comment.id) }}">
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Supprimer</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

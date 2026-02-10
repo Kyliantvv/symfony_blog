@@ -1,0 +1,82 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ post.title }} - Blog Kylian{% endblock %}
+
+{% block body %}
+    <article>
+        <div class="article-header">
+            {% if post.category %}
+                <span class="article-category">{{ post.category.name }}</span>
+            {% endif %}
+            {% if not post.published %}
+                <span class="badge-status badge-draft ms-2">Brouillon</span>
+            {% endif %}
+
+            <h1>{{ post.title }}</h1>
+
+            <div class="article-meta">
+                <span>Par {{ post.author.username }}</span>
+                <span class="meta-dot"></span>
+                <span>{{ post.createdAt|date('d/m/Y') }}</span>
+                {% if post.updatedAt %}
+                    <span class="meta-dot"></span>
+                    <span>Modifié le {{ post.updatedAt|date('d/m/Y') }}</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="article-body">
+            {{ post.content|nl2br }}
+        </div>
+
+        {% if is_granted('POST_EDIT', post) %}
+            <div class="article-actions">
+                <a href="{{ path('app_post_edit', {slug: post.slug}) }}" class="btn btn-warning btn-sm">Modifier</a>
+                <form action="{{ path('app_post_delete', {slug: post.slug}) }}" method="post" class="d-inline" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?');">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete-post-' ~ post.id) }}">
+                    <button type="submit" class="btn btn-danger btn-sm">Supprimer</button>
+                </form>
+            </div>
+        {% endif %}
+    </article>
+
+    <hr class="divider">
+
+    <section class="comments-section">
+        <h3>Commentaires <span class="count-badge">{{ comments|length }}</span></h3>
+
+        {% if comments is not empty %}
+            {% for comment in comments %}
+                <div class="comment-item">
+                    <div class="comment-header">
+                        <span class="comment-avatar">{{ comment.author.username|slice(0, 1) }}</span>
+                        <div>
+                            <div class="comment-author">{{ comment.author.username }}</div>
+                            <div class="comment-date">{{ comment.createdAt|date('d/m/Y à H:i') }}</div>
+                        </div>
+                    </div>
+                    <div class="comment-body">
+                        {{ comment.content|nl2br }}
+                    </div>
+                </div>
+            {% endfor %}
+        {% else %}
+            <p class="text-muted" style="font-size: 0.9375rem;">Aucun commentaire pour le moment. Soyez le premier à commenter !</p>
+        {% endif %}
+
+        {% if is_granted('ROLE_USER') %}
+            <div class="comment-form-card">
+                <h5>Laisser un commentaire</h5>
+                {{ form_start(comment_form, {'action': path('app_comment_add', {slug: post.slug})}) }}
+                    <div class="mb-3">
+                        {{ form_widget(comment_form.content, {'attr': {'class': 'form-control', 'placeholder': 'Écrivez votre commentaire...', 'rows': 4}}) }}
+                        {{ form_errors(comment_form.content) }}
+                    </div>
+                    <button type="submit" class="btn btn-primary">Publier le commentaire</button>
+                {{ form_end(comment_form) }}
+            </div>
+        {% else %}
+            <p style="font-size: 0.9375rem;"><a href="{{ path('app_login') }}">Connectez-vous</a> pour laisser un commentaire.</p>
+        {% endif %}
+    </section>
+{% endblock %}

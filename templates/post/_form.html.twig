@@ -1,0 +1,29 @@
+{{ form_start(form, {'attr': {'class': 'mb-3'}}) }}
+    <div class="mb-3">
+        {{ form_label(form.title, 'Titre', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.title, {'attr': {'class': 'form-control', 'placeholder': 'Le titre de votre article...'}}) }}
+        {{ form_errors(form.title) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.content, 'Contenu', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.content, {'attr': {'class': 'form-control', 'rows': 12, 'placeholder': 'Rédigez le contenu de votre article ici...'}}) }}
+        {{ form_errors(form.content) }}
+    </div>
+
+    <div class="mb-3">
+        {{ form_label(form.category, 'Catégorie', {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.category, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.category) }}
+    </div>
+
+    <div class="mb-4 form-check">
+        {{ form_widget(form.published, {'attr': {'class': 'form-check-input'}}) }}
+        {{ form_label(form.published, 'Publier immédiatement', {'label_attr': {'class': 'form-check-label'}}) }}
+    </div>
+
+    <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+        <a href="{{ path('app_post_index') }}" class="btn btn-secondary">Annuler</a>
+    </div>
+{{ form_end(form) }}

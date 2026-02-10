@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gérer les utilisateurs - Admin{% endblock %}
+
+{% block body %}
+    <div class="admin-page">
+        <div class="page-header">
+            <h1>Gérer les utilisateurs</h1>
+            <p>Consultez et gérez les rôles des utilisateurs.</p>
+        </div>
+
+        <div class="admin-table">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nom d'utilisateur</th>
+                        <th>Email</th>
+                        <th>Rôles</th>
+                        <th>Inscrit le</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for user in users %}
+                        <tr>
+                            <td style="font-weight: 600;">{{ user.username }}</td>
+                            <td>{{ user.email }}</td>
+                            <td>
+                                {% for role in user.roles %}
+                                    <span class="badge-status {{ role == 'ROLE_ADMIN' ? 'badge-admin' : 'badge-user' }}">{{ role }}</span>
+                                {% endfor %}
+                            </td>
+                            <td>{{ user.createdAt|date('d/m/Y') }}</td>
+                            <td>
+                                {% if user.id != app.user.id %}
+                                    <form action="{{ path('app_admin_toggle_admin', {id: user.id}) }}" method="post" class="d-inline">
+                                        <input type="hidden" name="_token" value="{{ csrf_token('toggle-admin-' ~ user.id) }}">
+                                        <button type="submit" class="btn btn-sm {{ 'ROLE_ADMIN' in user.roles ? 'btn-outline-danger' : 'btn-outline-success' }}">
+                                            {{ 'ROLE_ADMIN' in user.roles ? 'Retirer Admin' : 'Rendre Admin' }}
+                                        </button>
+                                    </form>
+                                {% else %}
+                                    <span style="color: var(--text-light); font-size: 0.8125rem;">Vous</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+{% endblock %}

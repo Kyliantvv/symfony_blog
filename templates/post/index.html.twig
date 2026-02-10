@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tous les articles - Blog Kylian{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <h1>Tous les articles</h1>
+        <p>Parcourez tous les articles publiés par notre communauté.</p>
+    </div>
+
+    {% if posts is not empty %}
+        <div class="row">
+            {% for post in posts %}
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="post-card">
+                        <div class="card-body">
+                            {% if post.category %}
+                                <span class="card-category">{{ post.category.name }}</span>
+                            {% endif %}
+                            <h5 class="card-title">
+                                <a href="{{ path('app_post_show', {slug: post.slug}) }}">{{ post.title }}</a>
+                            </h5>
+                            <p class="card-excerpt">{{ post.content|slice(0, 150) }}...</p>
+                        </div>
+                        <div class="card-footer">
+                            <div class="card-meta">
+                                <span class="author-avatar">{{ post.author.username|slice(0, 1) }}</span>
+                                <span>{{ post.author.username }} &middot; {{ post.createdAt|date('d/m/Y') }}</span>
+                            </div>
+                            <a href="{{ path('app_post_show', {slug: post.slug}) }}" class="read-more">Lire &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">&#128196;</div>
+            <p>Aucun article publié pour le moment.</p>
+        </div>
+    {% endif %}
+{% endblock %}

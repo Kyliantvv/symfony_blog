@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Blog Kylian{% endblock %}
+
+{% block main_content %}
+    {# Section Hero #}
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Histoires, idées &amp; réflexions sur le web</h1>
+                <p>Découvrez des articles sur le développement web, la technologie et la pensée créative, écrits par notre communauté de passionnés.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    <a href="{{ path('app_post_index') }}" class="btn-hero">Parcourir les articles &rarr;</a>
+                    {% if not app.user %}
+                        <a href="{{ path('app_register') }}" class="btn-hero-outline">Commencer à écrire</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="container py-5">
+        {% include 'partials/_flash_messages.html.twig' %}
+
+        {% if posts is not empty %}
+            {# Article mis en avant #}
+            {% set featured = posts|first %}
+            <div class="section-header">
+                <h2>À la une</h2>
+            </div>
+            <div class="post-card-featured mb-5">
+                <div class="featured-body">
+                    {% if featured.category %}
+                        <span class="card-category">{{ featured.category.name }}</span>
+                    {% endif %}
+                    <h3 class="card-title">
+                        <a href="{{ path('app_post_show', {slug: featured.slug}) }}">{{ featured.title }}</a>
+                    </h3>
+                    <p class="card-excerpt">{{ featured.content|slice(0, 280) }}...</p>
+                    <div class="card-meta">
+                        <span class="author-avatar">{{ featured.author.username|slice(0, 1) }}</span>
+                        <span>{{ featured.author.username }}</span>
+                        <span>&middot;</span>
+                        <span>{{ featured.createdAt|date('d/m/Y') }}</span>
+                    </div>
+                </div>
+            </div>
+
+            {# Articles récents #}
+            {% if posts|length > 1 %}
+                <div class="section-header">
+                    <h2>Articles récents</h2>
+                    <a href="{{ path('app_post_index') }}">Voir tout &rarr;</a>
+                </div>
+                <div class="row">
+                    {% for post in posts|slice(1, 6) %}
+                        <div class="col-md-4 mb-4">
+                            <div class="post-card">
+                                <div class="card-body">
+                                    {% if post.category %}
+                                        <span class="card-category">{{ post.category.name }}</span>
+                                    {% endif %}
+                                    <h5 class="card-title">
+                                        <a href="{{ path('app_post_show', {slug: post.slug}) }}">{{ post.title }}</a>
+                                    </h5>
+                                    <p class="card-excerpt">{{ post.content|slice(0, 120) }}...</p>
+                                </div>
+                                <div class="card-footer">
+                                    <div class="card-meta">
+                                        <span class="author-avatar">{{ post.author.username|slice(0, 1) }}</span>
+                                        <span>{{ post.author.username }} &middot; {{ post.createdAt|date('d/m') }}</span>
+                                    </div>
+                                    <a href="{{ path('app_post_show', {slug: post.slug}) }}" class="read-more">Lire &rarr;</a>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">&#9997;</div>
+                <p>Aucun article pour le moment. {% if not app.user %}<a href="{{ path('app_register') }}">Inscrivez-vous</a> pour commencer à écrire !{% endif %}</p>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}

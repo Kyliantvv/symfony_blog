@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de bord - Admin{% endblock %}
+
+{% block body %}
+    <div class="admin-page">
+        <div class="page-header">
+            <h1>Tableau de bord</h1>
+            <p>Vue d'ensemble de votre blog.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon icon-primary">&#9997;</div>
+                    <div class="stat-value">{{ totalPosts }}</div>
+                    <div class="stat-label">Articles</div>
+                    <a href="{{ path('app_admin_posts') }}" class="stat-link">Gérer &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon icon-success">&#128100;</div>
+                    <div class="stat-value">{{ totalUsers }}</div>
+                    <div class="stat-label">Utilisateurs</div>
+                    <a href="{{ path('app_admin_users') }}" class="stat-link">Gérer &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon icon-warning">&#128172;</div>
+                    <div class="stat-value">{{ pendingComments }}</div>
+                    <div class="stat-label">Commentaires en attente</div>
+                    <a href="{{ path('app_admin_comments') }}" class="stat-link">Modérer &rarr;</a>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3 mb-4">
+                <div class="stat-card">
+                    <div class="stat-icon icon-info">&#128193;</div>
+                    <div class="stat-value">{{ totalCategories }}</div>
+                    <div class="stat-label">Catégories</div>
+                    <a href="{{ path('app_admin_categories') }}" class="stat-link">Gérer &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
